@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chris Norman portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a revenue enablement professional. Visitors read a career shown as a metro line map, before-and-after results from enablement programs, case studies, an AI job search system built on Claude, and recommendations from colleagues. Clean white page with bold transit-map colours, like a resume site or personal landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--mute:light-dark(#555b63,#a3abb6);--line:light-dark(#e6e8eb,#252a33);--card:light-dark(#f6f7f8,#161a21);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--stn:light-dark(#fff,#0e1116)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.015em}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.draft{background:var(--amber);color:#111;font-size:14px;padding:8px max(5vw,16px);text-align:center}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+nav b{font-weight:800;font-size:18px;margin-right:auto}
+nav .scroll{display:flex;gap:18px;font-size:15px;font-weight:600}
+nav .scroll a{text-decoration:none;color:var(--mute);padding:10px 0}
+nav .scroll a:hover,nav .scroll a:focus-visible{color:var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.kicker{font-weight:600;color:var(--mute);margin-bottom:14px;font-size:18px}
+.lede{font-size:clamp(18px,2vw,21px);max-width:34em;margin-top:22px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+svg.map{width:100%;height:auto;display:block}
+svg.map text{fill:var(--ink);font-family:Figtree,sans-serif}
+svg.map .yr{fill:var(--mute);font-weight:500}
+.sec{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.dot{width:26px;height:26px;border-radius:50%;border:6px solid var(--c);background:var(--stn);flex:none}
+.sub{color:var(--mute);font-size:18px;max-width:44em;margin:0 0 36px}
+.rule{border-top:10px solid var(--c)}
+.results{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.bar{margin-bottom:26px}
+.bar .lbl{font-weight:600;margin-bottom:8px}
+.row{display:grid;grid-template-columns:4.2em minmax(0,1fr) 5.6em;gap:10px;align-items:center;font-size:15px;margin-bottom:6px}
+.row i{display:block;height:16px;border-radius:8px;background:var(--line)}
+.row i span{display:block;height:100%;border-radius:8px;background:var(--mute)}
+.row.after i span{background:var(--red)}
+.row em{font-style:normal;color:var(--mute)}
+.row strong{font-weight:800}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;align-content:start}
+.big div{border-top:3px solid var(--ink);padding-top:10px}
+.big b{display:block;font-size:clamp(40px,5vw,58px);font-weight:800;line-height:1}
+.big b.r{color:var(--red)}
+.big span{display:block;color:var(--mute);font-size:15px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.case{background:var(--card);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.case .tag{font-size:14px;font-weight:600;color:var(--mute)}
+.case .res{margin-top:auto;font-weight:800;font-size:19px;color:var(--blue)}
+.case p{margin:0;font-size:15.5px}
+.ai{background:light-dark(#fff7e0,#1a1608)}
+.flow{list-style:none;margin:0;padding:0;position:relative}
+.flow:before{content:"";position:absolute;left:12px;top:14px;bottom:14px;width:10px;background:var(--amber);border-radius:5px}
+.flow li{position:relative;padding:0 0 26px 54px}
+.flow li:before{content:"";position:absolute;left:3px;top:2px;width:28px;height:28px;border-radius:50%;background:var(--stn);border:6px solid var(--ink);box-sizing:border-box}
+.flow h3{margin-bottom:4px}
+.flow p{margin:0;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.panel{background:var(--bg);border-radius:16px;padding:26px;border:1px solid var(--line)}
+.panel + .panel{margin-top:20px}
+.panel ol,.panel ul{margin:10px 0 0;padding-left:20px}
+.panel li{margin-bottom:8px}
+blockquote.me{margin:0 0 20px;font-size:clamp(21px,2.4vw,27px);font-weight:600;line-height:1.3}
+blockquote.me cite{display:block;font-size:15px;font-weight:500;color:var(--mute);font-style:normal;margin-top:10px}
+.credit{font-size:14px;color:var(--mute);margin-top:6px}
+.vid{border:2px dashed var(--line);border-radius:16px;padding:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.vid div{aspect-ratio:16/9;border-radius:12px;background:var(--card);display:grid;place-items:center;color:var(--mute);font-weight:600;text-align:center;padding:12px}
+.quotes{columns:3 320px;column-gap:20px}
+.q{break-inside:avoid;margin:0 0 20px;background:var(--card);border-radius:16px;padding:24px}
+.q p{font-size:17px}
+.q footer{font-size:14.5px;color:var(--mute)}
+.q footer b{color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tools span{padding:8px 14px;border-radius:999px;border:2px solid var(--line);font-weight:600;font-size:15px}
+.contact{background:var(--ink);color:var(--bg)}
+.contact .btn{border-color:var(--bg)}
+.contact .btn.p{background:var(--bg);color:var(--ink)}
+.contact p{color:light-dark(#c9ced5,#555b63)}
+footer.end{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
+.player{background:#0e1116;color:#eef0f3;border-radius:18px;overflow:hidden;max-width:960px}
+.stage{aspect-ratio:16/9;position:relative;display:grid;place-items:center;padding:6% 7% 18%;background:radial-gradient(circle at 80% 10%,#1c2430,#0e1116 60%)}
+.stage:before{content:"";position:absolute;left:0;right:0;bottom:14%;height:8px;background:linear-gradient(90deg,var(--red) 0 30%,var(--blue) 30% 60%,var(--amber) 60% 85%,var(--green) 85%)}
+.scene{text-align:center;transition:opacity .5s}
+.scene b{display:block;font-size:clamp(30px,6.5vw,72px);font-weight:800;line-height:1.05}
+.scene span{display:block;font-size:clamp(14px,2vw,21px);color:#a3abb6;margin-top:10px}
+.scene .r{color:var(--red)}.scene .a{color:var(--amber)}.scene .g{color:#2ad48a}.scene .bl{color:#5c93ff}
+.cap{position:absolute;left:6%;right:6%;bottom:2%;margin:0;font-size:clamp(13px,1.7vw,18px);text-align:center;line-height:1.35}
+.ctl{display:flex;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid #252a33}
+.ctl button{min-height:44px;min-width:84px;border-radius:999px;border:0;background:#eef0f3;color:#0e1116;font:700 16px Figtree,sans-serif;cursor:pointer}
+.ctl button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.prog{flex:1;height:8px;border-radius:4px;background:#252a33;cursor:pointer}.prog span{display:block;height:100%;width:0;border-radius:4px;background:var(--amber)}
+#ptime{font-size:14px;color:#a3abb6;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.scene{transition:none}}
+@media(max-width:860px){.hero .wrap,.results,.two{grid-template-columns:minmax(0,1fr)}nav .scroll{display:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><b>Chris Norman</b><div class="scroll"><a href="#results">Results</a><a href="#work">Work</a><a href="#ai">AI</a><a href="#words">References</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="band hero"><div class="wrap">
+ <div>
+  <div class="kicker">Revenue enablement · San Jose, CA</div>
+  <h1>I build the programs that help sellers win, and the AI that helps them move faster.</h1>
+  <p class="lede">My path into enablement started with a quota of my own. Carrying a number taught me what reps actually need in the moment, and I've built every program since around that. Seven years in B2B SaaS at Sage, from SDR to leading a global content enablement function.</p>
+  <div class="btns"><a class="btn p" href="#contact">Get in touch</a><a class="btn" href="https://www.linkedin.com/in/chris-norman-225540181">LinkedIn</a></div>
+ </div>
+ <svg class="map" viewBox="0 0 560 540" role="img" aria-label="Career line: Sales Development Rep 2019, Team Lead 2021, Sales Enablement Program Manager 2022, Content Enablement Manager 2025, AI-powered job search 2026">
+  <path d="M80 530 V370 L150 300 V250 L80 180 V150" fill="none" stroke="var(--red)" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M80 150 L150 80 V40" fill="none" stroke="var(--amber)" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+  <g stroke="var(--ink)" stroke-width="6" fill="var(--stn)">
+   <circle cx="80" cy="460" r="14"/><circle cx="80" cy="370" r="14"/><circle cx="150" cy="250" r="14"/><circle cx="80" cy="150" r="18"/><circle cx="150" cy="40" r="14"/>
+  </g>
+  <g font-size="23" font-weight="800">
+   <text x="116" y="458">Sales Development Rep</text>
+   <text x="116" y="368">Team Lead, Sales Development</text>
+   <text x="186" y="248">Sales Enablement</text><text x="186" y="274">Program Manager</text>
+   <text x="120" y="148">Content Enablement Manager</text>
+   <text x="186" y="38">AI-built job search</text>
+  </g>
+  <g font-size="18" class="yr">
+   <text x="116" y="484">2019 · 112% of FY21 quota</text>
+   <text x="116" y="394">2021 · coaching before it was my job</text>
+   <text x="186" y="300">2022 · 100+ person AM org</text>
+   <text x="120" y="174">2025 · new global function</text>
+   <text x="186" y="64">2026 · built on Claude</text>
+  </g>
+ </svg>
+</div></header>
+
+<section class="band" id="results" style="--c:var(--red)"><div class="wrap">
+ <div class="sec"><span class="dot"></span><h2>Results I can explain</h2></div>
+ <p class="sub">Every number here comes from a program I built or led at Sage, and each one is also cited by the managers and teammates who recommend me.</p>
+ <div class="results">
+  <div id="bars"></div>
+  <div class="big">
+   <div><b class="r">+22%</b><span>add-on sales after my three-part sales cycle series</span></div>
+   <div><b class="r">+17%</b><span>more business closed by reps who used my ROI calculator</span></div>
+   <div><b class="r">+260%</b><span>partner platform usage after the partner homepage launch</span></div>
+   <div><b>25,000+</b><span>Highspot assets governed across two instances</span></div>
+   <div><b>35+</b><span>product plays for Sage Intacct add-on modules</span></div>
+   <div><b>14</b><span>months in a row at quota as an SDR</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band rule" id="work" style="--c:var(--blue)"><div class="wrap">
+ <div class="sec"><span class="dot"></span><h2>Selected work</h2></div>
+ <p class="sub">I'm used to building where no program exists yet. These are the ones I'd walk a hiring manager through first.</p>
+ <div class="grid" id="cases"></div>
+</div></section>
+
+<section class="band ai rule" id="ai" style="--c:var(--amber)"><div class="wrap">
+ <div class="sec"><span class="dot"></span><h2>I run my job search like an AI-powered sales team</h2></div>
+ <p class="sub">A job search is outbound prospecting where I'm the product. So I built it the way I'd want a sales team to work: clear ideal-fit criteria, rich context, daily automated research, and a human making the final call.</p>
+ <div class="two">
+  <div>
+   <ol class="flow" id="flow"></ol>
+   <p class="credit">I built these Claude skills and workflows, set up the project, preferences and connectors, and run it every day.</p>
+  </div>
+  <div>
+   <blockquote class="me">"I run my job search like a sales team: find the ideal customer profile, rank the prospects, and keep a human on the final call."<cite>Me, on why this is enablement work</cite></blockquote>
+   <div class="panel">
+    <h3>AI I built for sellers at Sage</h3>
+    <ul>
+     <li>An AI role-play library where reps practiced discovery calls, renewal conversations and upsells across buyer personas, before live customer calls.</li>
+     <li>Highspot AI agents connected to Salesforce that surfaced the most relevant content for the deal's stage and product.</li>
+     <li>Microsoft Copilot agents for content creation and knowledge retrieval, shared globally to shorten seller time-to-answer.</li>
+     <li>Usage tracked in Highspot analytics and compared to quota attainment in Power BI.</li>
+    </ul>
+   </div>
+   <div class="panel">
+    <h3>How I'd roll AI out to your sales team</h3>
+    <ol>
+     <li>Baseline survey of how confident reps are with AI and how they use it today.</li>
+     <li>Group reps by level into 101, 201 and 301 sessions, with power users as peer spokespeople.</li>
+     <li>Automate the repetitive work first: research, data entry, first drafts, with skills reps trigger in plain language.</li>
+     <li>Point prospecting at the ideal customer profile so reps stop spending time on the outskirts.</li>
+     <li>Keep it growing with office hours and a hypercare channel for questions and ways of working.</li>
+    </ol>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band rule" id="words" style="--c:var(--red)"><div class="wrap">
+ <div class="sec"><span class="dot"></span><h2>What the people I worked with say</h2></div>
+ <p class="sub">Seven managers and teammates from Sage wrote recommendations in 2026. A few lines from them.</p>
+ <div class="quotes" id="quotes"></div>
+</div></section>
+
+<section class="band rule" style="--c:var(--blue)"><div class="wrap">
+ <div class="sec"><span class="dot"></span><h2>Toolkit</h2></div>
+ <p class="sub">Selling Through Curiosity methodology, plus the platforms I've run day to day. BA in Sociology, University of California, Santa Barbara, 2019.</p>
+ <div class="tools" id="tools"></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+ <h2>Let's talk about your team.</h2>
+ <p style="margin-top:16px;font-size:18px;max-width:36em">I'm looking for an organization I can grow with for a long time. If you're building enablement, or bringing AI to a sales team, I'd like to hear what you're working on.</p>
+ <div class="btns"><a class="btn p" href="mailto:chris.norman7@yahoo.com">chris.norman7@yahoo.com</a><a class="btn" href="tel:+14084722138">(408) 472-2138</a><a class="btn" href="https://www.linkedin.com/in/chris-norman-225540181">linkedin.com/in/chris-norman-225540181</a></div>
+</div></section>
+<footer class="end">Chris Norman · San Jose, CA</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const bars=[
+ ["Days to account assignment for new Account Managers","60 days",100,"30 days",50],
+ ["Rep confidence in renewal conversations","73%",73,"91%",91],
+ ["Highspot content breaking company policy","70%",70,"under 10%",9],
+ ["Stale content nobody had viewed in a year","30%",30,"under 10%",9]
+];
+document.getElementById('bars').innerHTML=bars.map(([l,b,bw,a,aw])=>`<div class="bar"><div class="lbl">${esc(l)}</div><div class="row"><em>Before</em><i><span style="width:${bw}%"></span></i><em>${esc(b)}</em></div><div class="row after"><strong>After</strong><i><span style="width:${aw}%"></span></i><strong>${esc(a)}</strong></div></div>`).join('');
+
+const cases=[
+ ["Content governance","Content Enablement Manager",
+  "Two Highspot instances, 25,000+ assets. 70% of content broke company policy and a third hadn't been viewed in over a year, so sellers stopped trusting it.",
+  "Wrote the governance policy, set up ownership reporting, ran weekly cross-functional syncs and built a dedicated governance space.",
+  "Violations 70% → under 10%"],
+ ["Renewal Conversations certification","Sales Enablement Program Manager",
+  "Built for the 100+ person Account Management organization that owned renewals and account growth.",
+  "Co-developed the curriculum with sales leadership, led every session myself, and wrote the scoring rubric managers used to certify their own reps.",
+  "Confidence 73% → 91%"],
+ ["Account Manager onboarding","Sales Enablement Program Manager",
+  "New Account Managers took 60 days before they were assigned accounts.",
+  "Rebuilt onboarding with sales leadership as a staged ramp plan, sequencing on-demand modules with live cross-functional sessions.",
+  "Ramp cut from 60 to 30 days"],
+ ["Three-part sales cycle series","Sales Enablement Program Manager",
+  "A fast-growing team selling add-ons to existing customers: Elevating Discovery, Demo Success and Closing Strong.",
+  "Built with sales managers, top reps and Solutions Consultants, defined who owns which discovery questions, taught it live, then turned it into on-demand onboarding.",
+  "+22% add-on sales"],
+ ["ROI calculator","Sales Enablement Program Manager",
+  "AEs and AMs had no shared way to build the value case.",
+  "Built the calculator and companion training for New Customer Acquisition and Account Management. Launched in North America, then adopted globally.",
+  "Adopters closed 17% more"],
+ ["35+ product plays","Sales Enablement Program Manager",
+  "Add-on revenue on Sage Intacct, the company's highest-revenue product, was a priority, and reps lacked product depth.",
+  "One-page plays in a know, say, show, do format: discovery questions by role, objection handling, value statements and proof points a rep can open mid-call.",
+  "Go-to resource for AMs"],
+ ["Partner homepage","Content Enablement Manager",
+  "",
+  "Designed and launched a partner enablement homepage with a teammate, from idea to launch in one month.",
+  "+260% partner usage"],
+ ["Highspot Champions program","Content Enablement Manager",
+  "",
+  "Trained colleagues across the business to build their own on-demand learning. Ran the sessions, supplied the templates, and stayed the go-to platform resource.",
+  "Templates reused across teams"]
+];
+document.getElementById('cases').innerHTML=cases.map(([t,r,p,d,res])=>`<article class="case"><div class="tag">${esc(r)}</div><h3>${esc(t)}</h3>${p?`<p><b>The context.</b> ${esc(p)}</p>`:''}<p><b>What I did.</b> ${esc(d)}</p><div class="res">${esc(res)}</div></article>`).join('');
+
+const flow=[
+ ["Talk it out","I recorded a 30–45 minute conversation about what I want next: remote or within a 30-mile radius, salary range, the kind of role that fits. That became my preferences document."],
+ ["Give it real context","A Claude project holds my resumes, cover letters, and transcripts of calls with former managers about the work we did together, so it knows my actual results."],
+ ["Search every day","A job-search skill runs across job boards through connectors, then stack ranks what it finds against my background and preferences.",["HiringCafe","Indeed","ZipRecruiter","Himalayas","Dice"]],
+ ["Score, track, tailor","Each promising role gets a fit score and goes into my Google Sheets tracker. Resumes are tailored to the posting from a baseline and a master resume.",["Google Sheets","Google Drive"]],
+ ["Find the hiring manager","Claude in Chrome reads LinkedIn while Clay fills in contacts I'm not connected to, so I can send the likely hiring manager a short, specific note.",["Claude in Chrome","Clay","LinkedIn"]],
+ ["Prepare and learn","A company dossier and a prep sheet before phone screens. Afterwards, Granola transcripts go back into Claude for feedback and specific follow-up emails.",["Granola"]]
+];
+document.getElementById('flow').innerHTML=flow.map(([h,p,c])=>`<li><h3>${esc(h)}</h3><p>${esc(p)}</p>${c?`<div class="chips">${c.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}</li>`).join('');
+
+const quotes=[
+ ["Chris consistently translated go-to-market strategies into measurable business impact.","Alicia Schober","managed Chris at Sage"],
+ ["A continuous learner and early adopter, Chris also became our go-to expert on AI capabilities in Highspot, building AI role plays, learning paths, and product agents.","Alicia Schober","managed Chris at Sage"],
+ ["What stood out was that Chris did not simply administer the platform. He established the governance, operating model, and practical support needed to make it valuable to the business.","Karim El Finti","teammate at Sage"],
+ ["Chris has a real talent for taking complicated product information and turning it into practical content that sellers can actually use in customer conversations.","Julie Lemberg","senior colleague at Sage"],
+ ["What I particularly appreciated about Chris was his ability to leverage his firsthand sales experience to understand the challenges our sellers faced and develop practical solutions to help them succeed.","Lisa Gutch","managed Chris at Sage"],
+ ["When he presented our programs, I could see it click on their faces. He's a really good public speaker.","Silvia Quintanilla","teammate at Sage"],
+ ["He makes collaboration easier and projects better simply by being part of them.","Alicia Judit","senior colleague at Sage"],
+ ["He has a unique ability to see the bigger picture, connect the dots, and find ways to make technology and content work better for the people who rely on them.","Alison Segalla","teammate at Sage"]
+];
+document.getElementById('quotes').innerHTML=quotes.map(([q,n,r])=>`<figure class="q"><p>"${esc(q)}"</p><footer><b>${esc(n)}</b>, ${esc(r)}</footer></figure>`).join('');
+
+const tools=["Highspot","SalesHood","Salesforce","Chorus.ai","Clari","Outreach","Power BI","Claude","Microsoft Copilot","Camtasia","Vyond","SharePoint","Viva Engage"];
+document.getElementById('tools').innerHTML=tools.map(t=>`<span>${esc(t)}</span>`).join('');
+}
+</script>
+</body>
+</html>
