@@ -222,7 +222,7 @@ footer.end{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const bars=[
- ["Days to account assignment for new Account Managers","60 days",100,"30 days",50],
+ ["Cut onboarding time in half from 60 days to 30 days","60 days",100,"30 days",50],
  ["Rep confidence in renewal conversations","73%",73,"91%",91],
  ["Highspot content breaking company policy","70%",70,"under 10%",9],
  ["Stale content nobody had viewed in a year","30%",30,"under 10%",9]
@@ -291,5 +291,6 @@ const tools=["Highspot","SalesHood","Salesforce","Chorus.ai","Clari","Outreach",
 document.getElementById('tools').innerHTML=tools.map(t=>`<span>${esc(t)}</span>`).join('');
 }
 </script>
+<script data-goatcounter="https://chrisnorman.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
