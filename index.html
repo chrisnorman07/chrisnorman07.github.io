@@ -112,7 +112,7 @@ footer.end{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
 </head>
 <body>
 
-<nav><div class="wrap"><b>Chris Norman</b><div class="scroll"><a href="#results">Results</a><a href="#work">Work</a><a href="#ai">AI</a><a href="#words">References</a><a href="#contact">Contact</a></div></div></nav>
+<nav><div class="wrap"><b>Chris Norman</b><div class="scroll"><a href="#results">Results</a><a href="#words">References</a><a href="#work">Work</a><a href="#ai">AI</a><a href="#contact">Contact</a></div></div></nav>
 
 <header class="band hero"><div class="wrap">
  <div>
@@ -137,8 +137,8 @@ footer.end{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
   <g font-size="18" class="yr">
    <text x="116" y="484">2019 · 112% of FY21 quota</text>
    <text x="116" y="394">2021 · coaching before it was my job</text>
-   <text x="186" y="300">2022 · 100+ person AM org</text>
-   <text x="120" y="174">2025 · new global function</text>
+   <text x="186" y="300">2022 · 100+ person account team</text>
+   <text x="120" y="174">2025 · built a new global team</text>
    <text x="186" y="64">2026 · built on Claude</text>
   </g>
  </svg>
@@ -150,14 +150,20 @@ footer.end{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
  <div class="results">
   <div id="bars"></div>
   <div class="big">
-   <div><b class="r">+22%</b><span>add-on sales after my three-part sales cycle series</span></div>
-   <div><b class="r">+17%</b><span>more business closed by reps who used my ROI calculator</span></div>
-   <div><b class="r">+260%</b><span>partner platform usage after the partner homepage launch</span></div>
-   <div><b>25,000+</b><span>Highspot assets governed across two instances</span></div>
-   <div><b>35+</b><span>product plays for Sage Intacct add-on modules</span></div>
-   <div><b>14</b><span>months in a row at quota as an SDR</span></div>
+   <div><b class="r">+22%</b><span>rise in add-on sales after my 3-part sales training series</span></div>
+   <div><b class="r">+17%</b><span>more business closed by reps who used the ROI calculator I built</span></div>
+   <div><b class="r">+260%</b><span>growth in partner usage after I launched a partner homepage</span></div>
+   <div><b>25,000+</b><span>pieces of sales content I managed in Highspot, our content platform</span></div>
+   <div><b>35+</b><span>Highspot Product Plays I created for SaaS add-on modules</span></div>
+   <div><b>14</b><span>months in a row I hit quota as a sales development rep</span></div>
   </div>
  </div>
+</div></section>
+
+<section class="band rule" id="words" style="--c:var(--green)"><div class="wrap">
+ <div class="sec"><span class="dot"></span><h2>What the people I worked with say</h2></div>
+ <p class="sub">Managers and teammates from Sage wrote recommendations for me. A few lines from them.</p>
+ <div class="quotes" id="quotes"></div>
 </div></section>
 
 <section class="band rule" id="work" style="--c:var(--blue)"><div class="wrap">
@@ -180,29 +186,23 @@ footer.end{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
     <h3>AI I built for sellers at Sage</h3>
     <ul>
      <li>An AI role-play library where reps practiced discovery calls, renewal conversations and upsells across buyer personas, before live customer calls.</li>
-     <li>Highspot AI agents connected to Salesforce that surfaced the most relevant content for the deal's stage and product.</li>
-     <li>Microsoft Copilot agents for content creation and knowledge retrieval, shared globally to shorten seller time-to-answer.</li>
-     <li>Usage tracked in Highspot analytics and compared to quota attainment in Power BI.</li>
+     <li>AI agents in Highspot, connected to Salesforce, that showed reps the right content for each stage of a deal.</li>
+     <li>Microsoft Copilot agents that helped teams create content and find answers faster, shared across the global company.</li>
+     <li>Tracked how much reps used these tools and compared it to how they performed against quota.</li>
     </ul>
    </div>
    <div class="panel">
     <h3>How I'd roll AI out to your sales team</h3>
     <ol>
      <li>Baseline survey of how confident reps are with AI and how they use it today.</li>
-     <li>Group reps by level into 101, 201 and 301 sessions, with power users as peer spokespeople.</li>
+     <li>Group reps into beginner, intermediate and advanced sessions, with experienced users helping teach their peers.</li>
      <li>Automate the repetitive work first: research, data entry, first drafts, with skills reps trigger in plain language.</li>
-     <li>Point prospecting at the ideal customer profile so reps stop spending time on the outskirts.</li>
-     <li>Keep it growing with office hours and a hypercare channel for questions and ways of working.</li>
+     <li>Focus prospecting on the best-fit customers so reps stop spending time on poor-fit leads.</li>
+     <li>Keep it growing with office hours and a help channel for questions and tips.</li>
     </ol>
    </div>
   </div>
  </div>
-</div></section>
-
-<section class="band rule" id="words" style="--c:var(--red)"><div class="wrap">
- <div class="sec"><span class="dot"></span><h2>What the people I worked with say</h2></div>
- <p class="sub">Seven managers and teammates from Sage wrote recommendations in 2026. A few lines from them.</p>
- <div class="quotes" id="quotes"></div>
 </div></section>
 
 <section class="band rule" style="--c:var(--blue)"><div class="wrap">
@@ -223,44 +223,44 @@ footer.end{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const bars=[
  ["Cut onboarding time in half","60 days",100,"30 days",50],
- ["Rep confidence in renewal conversations","73%",73,"91%",91],
- ["Highspot content breaking company policy","70%",70,"under 10%",9],
- ["Stale content nobody had viewed in a year","30%",30,"under 10%",9]
+ ["Sales rep confidence in renewal conversations","73%",73,"91%",91],
+ ["Sales content that broke company policy","70%",70,"under 10%",9],
+ ["Sales content nobody had opened in over a year","30%",30,"under 10%",9]
 ];
 document.getElementById('bars').innerHTML=bars.map(([l,b,bw,a,aw])=>`<div class="bar"><div class="lbl">${esc(l)}</div><div class="row"><em>Before</em><i><span style="width:${bw}%"></span></i><em>${esc(b)}</em></div><div class="row after"><strong>After</strong><i><span style="width:${aw}%"></span></i><strong>${esc(a)}</strong></div></div>`).join('');
 
 const cases=[
  ["Content governance","Content Enablement Manager",
-  "Two Highspot instances, 25,000+ assets. 70% of content broke company policy and a third hadn't been viewed in over a year, so sellers stopped trusting it.",
-  "Wrote the governance policy, set up ownership reporting, ran weekly cross-functional syncs and built a dedicated governance space.",
+  "Our sales content library had 25,000+ pieces across two Highspot sites. 70% broke company policy and almost a third hadn't been opened in over a year, so sellers stopped trusting it.",
+  "Wrote the governance policy, set up ownership reporting, ran weekly cross-functional syncs and built a dedicated space in Highspot for it.",
   "Violations 70% → under 10%"],
  ["Renewal Conversations certification","Sales Enablement Program Manager",
-  "Built for the 100+ person Account Management organization that owned renewals and account growth.",
+  "Built for the 100+ person account management team that owned customer renewals and growth.",
   "Co-developed the curriculum with sales leadership, led every session myself, and wrote the scoring rubric managers used to certify their own reps.",
   "Confidence 73% → 91%"],
  ["Account Manager onboarding","Sales Enablement Program Manager",
-  "New Account Managers took 60 days before they were assigned accounts.",
-  "Rebuilt onboarding with sales leadership as a staged ramp plan, sequencing on-demand modules with live cross-functional sessions.",
-  "Ramp cut from 60 to 30 days"],
+  "New account managers took 60 days before they were ready to take on customer accounts.",
+  "Rebuilt onboarding with sales leadership as a step-by-step plan that mixed self-paced modules with live sessions led by other teams.",
+  "Onboarding cut from 60 to 30 days"],
  ["Three-part sales cycle series","Sales Enablement Program Manager",
-  "A fast-growing team selling add-ons to existing customers: Elevating Discovery, Demo Success and Closing Strong.",
-  "Built with sales managers, top reps and Solutions Consultants, defined who owns which discovery questions, taught it live, then turned it into on-demand onboarding.",
-  "+22% add-on sales"],
+  "A 3-part sales training (Elevating Discovery, Demo Success and Closing Strong) for a fast-growing team selling add-ons to existing customers.",
+  "Built it with sales managers, top reps and the technical solutions team, made clear who asks which customer questions on a call, taught it live, then turned it into self-paced training for new hires.",
+  "Add-on sales up 22%"],
  ["ROI calculator","Sales Enablement Program Manager",
-  "AEs and AMs had no shared way to build the value case.",
-  "Built the calculator and companion training for New Customer Acquisition and Account Management. Launched in North America, then adopted globally.",
-  "Adopters closed 17% more"],
- ["35+ product plays","Sales Enablement Program Manager",
-  "Add-on revenue on Sage Intacct, the company's highest-revenue product, was a priority, and reps lacked product depth.",
-  "One-page plays in a know, say, show, do format: discovery questions by role, objection handling, value statements and proof points a rep can open mid-call.",
-  "Go-to resource for AMs"],
+  "Sales reps and account managers had no shared way to show customers the return on their investment.",
+  "Built the calculator and companion training for both the new-business and account management teams. Launched in North America, then adopted globally.",
+  "Reps who used it closed 17% more"],
+ ["35+ Product Plays","Sales Enablement Program Manager",
+  "Selling add-on modules to existing customers was a company priority, and reps needed deeper product knowledge.",
+  "One-page guides in Highspot, each covering what to know, say, show and do: questions to ask, how to handle pushback, the value to the customer, and proof points a rep can open during a call.",
+  "Go-to resource for account managers"],
  ["Partner homepage","Content Enablement Manager",
   "",
   "Designed and launched a partner enablement homepage with a teammate, from idea to launch in one month.",
   "+260% partner usage"],
  ["Highspot Champions program","Content Enablement Manager",
   "",
-  "Trained colleagues across the business to build their own on-demand learning. Ran the sessions, supplied the templates, and stayed the go-to platform resource.",
+  "Trained colleagues across the business to build their own on-demand learning. Ran the sessions, supplied the templates, and stayed the go-to person for the platform.",
   "Templates reused across teams"]
 ];
 document.getElementById('cases').innerHTML=cases.map(([t,r,p,d,res])=>`<article class="case"><div class="tag">${esc(r)}</div><h3>${esc(t)}</h3>${p?`<p><b>The context.</b> ${esc(p)}</p>`:''}<p><b>What I did.</b> ${esc(d)}</p><div class="res">${esc(res)}</div></article>`).join('');
@@ -268,7 +268,7 @@ document.getElementById('cases').innerHTML=cases.map(([t,r,p,d,res])=>`<article 
 const flow=[
  ["Talk it out","I recorded a 30–45 minute conversation about what I want next: remote or within a 30-mile radius, salary range, the kind of role that fits. That became my preferences document."],
  ["Give it real context","A Claude project holds my resumes, cover letters, and transcripts of calls with former managers about the work we did together, so it knows my actual results."],
- ["Search every day","A job-search skill runs across job boards through connectors, then stack ranks what it finds against my background and preferences.",["HiringCafe","Indeed","ZipRecruiter","Himalayas","Dice"]],
+ ["Search every day","A job-search skill searches job boards through connectors, then ranks what it finds against my background and preferences.",["HiringCafe","Indeed","ZipRecruiter","Himalayas","Dice"]],
  ["Score, track, tailor","Each promising role gets a fit score and goes into my Google Sheets tracker. Resumes are tailored to the posting from a baseline and a master resume.",["Google Sheets","Google Drive"]],
  ["Find the hiring manager","Claude in Chrome reads LinkedIn while Clay fills in contacts I'm not connected to, so I can send the likely hiring manager a short, specific note.",["Claude in Chrome","Clay","LinkedIn"]],
  ["Prepare and learn","A company dossier and a prep sheet before phone screens. Afterwards, Granola transcripts go back into Claude for feedback and specific follow-up emails.",["Granola"]]
