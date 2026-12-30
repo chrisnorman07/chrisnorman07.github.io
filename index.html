@@ -271,7 +271,7 @@ const flow=[
  ["Search every day","A job-search skill searches job boards through connectors, then ranks what it finds against my background and preferences.",["HiringCafe","Indeed","ZipRecruiter","Himalayas","Dice"]],
  ["Score, track, tailor","Each promising role gets a fit score and goes into my Google Sheets tracker. Resumes are tailored to the posting from a baseline and a master resume.",["Google Sheets","Google Drive"]],
  ["Find the hiring manager","Claude in Chrome reads LinkedIn while Clay fills in contacts I'm not connected to, so I can send the likely hiring manager a short, specific note.",["Claude in Chrome","Clay","LinkedIn"]],
- ["Prepare and learn","A company dossier and a prep sheet before phone screens. Afterwards, I use Claude skills to review how it went and draft specific follow-up emails.",["Claude skills"]]
+ ["Prepare and learn","A company dossier and a prep sheet before phone screens. Afterwards, I use Claude skills to review how it went.",["Claude skills"]]
 ];
 document.getElementById('flow').innerHTML=flow.map(([h,p,c])=>`<li><h3>${esc(h)}</h3><p>${esc(p)}</p>${c?`<div class="chips">${c.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}</li>`).join('');
 
